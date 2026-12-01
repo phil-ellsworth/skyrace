@@ -70,12 +70,14 @@ header .sub { color:var(--mute); font-size:12px; margin-top:2px; font-variant-nu
 #card th { font-size:13px; padding:6px; }
 #card td { padding:7px 6px; border-top:1px solid var(--line); font-variant-numeric:tabular-nums; }
 #card td.k { color:var(--mute); text-transform:uppercase; font-size:11px; letter-spacing:1px; }
+#card .finishbtn { margin-top:18px; }
 #card .gold { color:var(--gold); font-weight:800; }
 
 #finish { position:absolute; inset:0; z-index:1000; display:none; overflow:hidden; cursor:pointer; }
 #finish canvas { position:absolute; inset:0; width:100%; height:100%; }
 body.finishing .leaflet-overlay-pane, body.finishing .leaflet-marker-pane, body.finishing .leaflet-tooltip-pane,
 body.finishing #race, body.finishing #cards, body.finishing header, body.finishing #card, body.finishing #toasts, body.finishing #controls { display:none !important; }
+.finishbtn[hidden] { display:none; }
 .finishbtn { display:block; margin-top:8px; width:100%; padding:7px; border-radius:10px; border:1px solid rgba(251,191,36,.5); background:rgba(251,191,36,.12); color:var(--gold); font-weight:800; letter-spacing:1px; cursor:pointer; }
 body.render .finishbtn { display:none; }
 

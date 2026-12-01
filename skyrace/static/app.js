@@ -57,8 +57,8 @@ function paint(fr, badge, toasts) {
   drawMap(fr);
   camera(fr);
   document.getElementById('cards').innerHTML = cardsHTML(fr, etas);
-  const landed = fr.flights.some(f => f.landed != null);
-  document.getElementById('race').innerHTML = raceHTML(fr, etas, badge) + (landed ? '<button class="finishbtn" onclick="replayFinish()">🎬 REPLAY THE FINISH</button>' : '');
+  document.getElementById('raceinner').innerHTML = raceHTML(fr, etas, badge);
+  document.getElementById('finishbtn').hidden = !fr.flights.some(f => f.landed != null);
   document.getElementById('toasts').innerHTML = toastsHTML(toasts);
   const done = fr.flights.every(f => f.landed != null) && fr.now - Math.max(...fr.flights.map(f => f.landed)) > 30;
   const card = document.getElementById('card');
@@ -67,6 +67,7 @@ function paint(fr, badge, toasts) {
 }
 
 let replayFinish = () => {};
+for (const id of ['finishbtn', 'cardfinish']) document.getElementById(id).onclick = () => replayFinish();
 
 async function runReplay(url) {
   const src = await replaySource(url, Number(q.get('dur')) || 60);
