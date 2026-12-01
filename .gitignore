@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+runs/
+/race.json
+/flights.json
+.venv/
+build/
+*.egg-info/
