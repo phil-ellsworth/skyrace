@@ -1,0 +1,24 @@
+{
+  "title": "Race to SFO",
+  "tz": "America/Los_Angeles",
+  "flights": [
+    {
+      "callsign": "ABC123",
+      "who": "Alex",
+      "label": "PHX → SFO",
+      "from": "PHX",
+      "to": "SFO",
+      "color": "#38bdf8",
+      "sched_arr": "15:16"
+    },
+    {
+      "callsign": "XYZ789",
+      "who": "Sam",
+      "label": "IAD → SFO",
+      "from": "IAD",
+      "to": "SFO",
+      "color": "#f472b6",
+      "sched_arr": "15:45"
+    }
+  ]
+}
