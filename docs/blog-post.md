@@ -2,7 +2,7 @@
 
 *How a travel-day request to my AI agent turned into a live race map, built mostly from the plane.*
 
-![The race about 15 minutes out from SFO, with Phoenix 3 minutes ahead](img/still-1-lead.png)
+![Both planes at cruise, with Phoenix 8 minutes ahead](img/still-1-lead.png)
 
 I had a flight from Phoenix to San Francisco one afternoon. A friend was flying into SFO the same
 afternoon, from Washington Dulles. I'd planned to game the whole flight, but my Steam Deck ran out
@@ -73,8 +73,8 @@ seat, I kept asking for one more thing, and each one was a small commit:
 The estimate is crude. It's distance to go divided by current ground speed, plus six minutes for
 the approach. It jumps around in the climb, which is why the narrator waits until both planes
 are at cruise before it calls a leader. But it settled
-down. For the last 20 minutes it called a photo finish, with the gap moving between 41 seconds and
-four and a half minutes. The real gap was 3 minutes 16 seconds.
+down. For the last 20 minutes it called a photo finish, with the gap moving between 42 seconds and
+four and a half minutes. The real gap was 3 minutes 19 seconds.
 
 ![The intercept alert as the two routes converge](img/still-3-intercept.png)
 
@@ -97,25 +97,29 @@ clients outright. We left it alone.
 reckoning fixed that: between fixes the page moves each plane along its last heading at its
 last ground speed.
 
-**The landings that didn't count.** Neither plane ever reported "on the ground" when it
-landed. My plane's fix showed it at -75 feet and 155 knots on the runway and still said
-"airborne". Now any fix below 150 feet within four miles of the destination counts as a
-touchdown. On a normal approach a plane is still about 1,300 feet up at four miles.
+**The landings that didn't count.** The planes didn't say "on the ground" when they landed.
+My plane's fix showed it at -75 feet and 155 knots and still said "airborne", so any fix below
+150 feet within four miles of the destination now counts as a touchdown. On a normal approach a
+plane is still about 1,300 feet up at four miles. The full flight data from adsb.lol's daily
+archive later showed the catch. It was a high-pressure day, so the uncorrected altimeter read
+about 300 feet low: that -75 foot fix was really about 100 feet up, 16 seconds before the wheels
+touched. The transponders said "ground" about 15 seconds after touchdown, so when a recorded
+track has that report, the replay goes by it.
 
 ## The finish
 
 ![First one down](img/still-4-landed.png)
 
-I landed first, at 3:05 PM. My friend touched down at 3:08 PM, after 5 hours 24 minutes in
-the air to my 1 hour 43. My friend had left Dulles three and a half hours before I
+I landed first, at 3:06 PM. My friend touched down at 3:09 PM, after 5 hours 24 minutes in
+the air to my 1 hour 44. My friend had left Dulles three and a half hours before I
 left Phoenix and still lost by three minutes. I'm counting it.
 
 ![The final race card](img/still-5-final.png)
 
 Then I asked for one more thing: a replay of the finish, built to watch again. The first
 version was a loot box with a chest, coins and reward cards. It was too much like a game, so it
-became a recap instead. It redraws the last 20-odd minutes of both real tracks at more than 100× speed,
-with the projected lead ticking down, a callout when the gap was smallest (41 seconds,
+became a recap instead. It redraws the last half hour of both real tracks at about 140× speed,
+with the projected lead ticking down, a callout when the gap was smallest (42 seconds,
 projected), a flash on each touchdown, and the margin at the end.
 
 ![The finish replay](img/finish.gif)
@@ -132,8 +136,8 @@ python3 -m skyrace find --from IAD,DCA,BWI --to SFO --arrive 15:45 --tz America/
 ```
 
 The replay you see above is real data from that afternoon, with names and flight numbers taken
-out. For now it covers the final 20 minutes, which is what we logged live; the full flights get
-added once adsb.lol's daily archive for that day is out. The planes are named after the airports they
+out. It covers both whole flights, gate to gate, from adsb.lol's daily
+archive. The planes are named after the airports they
 left from. Commentary can go to a Discord webhook, and the page works on a phone.
 
 What surprised me most was how little it needed. There was no flight-data subscription and no
