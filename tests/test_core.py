@@ -141,6 +141,19 @@ class Replay(unittest.TestCase):
         rc = out["recap"]["landed"]
         self.assertEqual(abs(rc["b"] - rc["a"]), abs(round(landed["b"]) - round(landed["a"])))
 
+    def test_recorded_ground_report_beats_low_baro_altitude(self):
+        cfg = race_cfg()
+        a = fly(PHX, SFO, T0, T0 + 2.5 * 3600)
+        down = next(i for i, p in enumerate(a) if p["ground"] and i)
+        flare = [{**a[down - 1], "t": a[down]["t"] - 30, "lat": 37.6084, "lon": -122.3506, "alt": -150},
+                 {**a[down - 1], "t": a[down]["t"] - 15, "lat": 37.6130, "lon": -122.3620, "alt": -300}]
+        a = a[:down] + flare + a[down:]
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "a.trace.json").write_text(json.dumps(trace(a, T0)))
+            Path(d, "b.jsonl").write_text("\n".join(json.dumps(p) for p in fly(IAD, SFO, T0, T0 + 6 * 3600)))
+            out = replay.build(cfg, d)
+        self.assertEqual(out["flights"][0]["landed"], round(a[down + 2]["t"] - T0))
+
     def test_fixes_only_fill_gaps_in_the_trace(self):
         trace_pts = [{"t": t, "lat": 37.0, "lon": -121.0} for t in (0, 10, 20, 200, 210)]
         fixes = [{"t": t, "lat": 37.1, "lon": -121.1} for t in (5, 15, 100, 205, 300)]

@@ -95,6 +95,11 @@ def leg(f, pts):
     return pts
 
 
+def reports_ground(f, pts):
+    """Whether the leg's own data says "ground" once the plane is down at the destination."""
+    return any(p["ground"] and distance_nm(p["lat"], p["lon"], f["to"]["lat"], f["to"]["lon"]) < 4 for p in pts)
+
+
 def trim(f, pts):
     """Drop the long tail of taxiing and any repeats; returns (points, off_t, landed_t)."""
     out, off, landed = [], None, None
@@ -133,17 +138,20 @@ def pack(p, t0):
 
 def build(cfg, record_dir):
     record_dir = Path(record_dir)
-    tracks, meta = {}, {}
+    tracks, meta, flights = {}, {}, []
     for f in cfg["flights"]:
         trace_file, fix_file = record_dir / f"{f['id']}.trace.json", record_dir / f"{f['id']}.jsonl"
         trace = from_trace(trace_file.read_bytes()) if trace_file.exists() else []
         fixes = from_jsonl(fix_file.read_text().splitlines()) if fix_file.exists() else []
-        pts, off, landed = trim(f, leg(f, merge(trace, fixes)))
+        pts = leg(f, merge(trace, fixes))
+        f = {**f, "reports_ground": reports_ground(f, pts)}
+        flights.append(f)
+        pts, off, landed = trim(f, pts)
         if not pts:
             raise ValueError(f"no track data for flight {f['id']} in {record_dir}")
         tracks[f["id"]], meta[f["id"]] = pts, {"off": off or f.get("off"), "landed": landed}
-    events = commentary(cfg["flights"], tracks, cfg.get("tz"))
-    rc = recap(cfg["flights"], tracks, {fid: m["landed"] for fid, m in meta.items()})
+    events = commentary(flights, tracks, cfg.get("tz"))
+    rc = recap(flights, tracks, {fid: m["landed"] for fid, m in meta.items()})
     t0 = int(min(pts[0]["t"] for pts in tracks.values()))
     zone = ZoneInfo(cfg["tz"]) if cfg.get("tz") else None
     start = datetime.fromtimestamp(t0, zone)
