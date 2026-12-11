@@ -36,9 +36,12 @@ def past_climb(f, pos, first=False):
 
 def touched_down(f, pos):
     """On the runway at the destination. ADS-B often never reports "ground" on landing, so a fix
-    below 150 ft within 4 nm of the airport counts (a 3° glide path is ~1,300 ft at 4 nm)."""
+    below 150 ft within 4 nm of the airport counts (a 3° glide path is ~1,300 ft at 4 nm), unless
+    the flight's recorded track is known to report ground (f["reports_ground"]): uncorrected baro
+    altitude reads a few hundred feet low on a high-pressure day, which fires half a minute early."""
     alt = pos.get("alt")
-    return to_go(f, pos) < 4 and (bool(pos.get("ground")) or (alt is not None and alt <= 150))
+    low = alt is not None and alt <= 150 and not f.get("reports_ground")
+    return to_go(f, pos) < 4 and (bool(pos.get("ground")) or low)
 
 
 class Narrator:

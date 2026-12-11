@@ -1,6 +1,6 @@
 # skyrace
 
-![The finish of a real race: Phoenix and Dulles converge on SFO, ending on PHOENIX WINS by 3:16](docs/img/finish.gif)
+![The finish of a real race: Phoenix and Dulles converge on SFO, ending on PHOENIX WINS by 3:19](docs/img/finish.gif)
 
 <sub>The finish of a real race, replayed from the recorded tracks: me on PHX → SFO ("Phoenix"), my friend
 on IAD → SFO ("Dulles"), same afternoon. [MP4 version](docs/img/finish.mp4).</sub>
@@ -8,7 +8,7 @@ on IAD → SFO ("Dulles"), same afternoon. [MP4 version](docs/img/finish.mp4).</
 I vibe-coded this on a plane because my Steam Deck ran out of battery and my 20 W charger
 couldn't keep up with it. So instead of gaming, I spent the flight on my phone telling my AI agent
 what to build. A friend was flying into the same airport from the other side of the country, and
-it turned into a race. I won by 3 minutes 16 seconds.
+it turned into a race. I won by 3 minutes 19 seconds.
 
 **Race your friend's flight.** A live map for two or more planes heading to the same airport,
 built on free ADS-B data. It shows a race panel with countdowns, head-to-head stats, "intercept"
@@ -38,8 +38,7 @@ python3 -m skyrace live flights.json
 
 ![The whole race replayed: one plane from Phoenix, one from Washington Dulles, both landing at SFO](docs/img/demo.gif)
 
-<sub>The bundled race. For now it covers the final ~20 minutes, which is what we logged live; the full
-flights get added once adsb.lol's daily archive for that day is out. [MP4 version](docs/img/demo.mp4).</sub>
+<sub>The bundled race: both whole flights, gate to gate. [MP4 version](docs/img/demo.mp4).</sub>
 
 ## The story
 
@@ -59,7 +58,7 @@ bumps along the way, is in [docs/blog-post.md](docs/blog-post.md).
 
 ## The finish replay
 
-When everyone is down, the map replays the last ~25 minutes in about 13 seconds. It shows
+When everyone is down, the map replays the last ~30 minutes in about 13 seconds. It shows
 both real tracks, the projected lead ticking down, callouts when the lead peaks, when the gap is
 smallest and at the closest pass, a flash on each touchdown, and a "WINS by" card with the margin.
 
@@ -164,14 +163,16 @@ skyrace/
 ```
 
 - **ETA:** distance to go at the current ground speed, plus 6 minutes. It's crude, but for
-  the last 20 minutes of the race the projected gap stayed between 41 seconds and four and a half
-  minutes, and the real gap was 3 min 16 s.
+  the last 20 minutes of the race the projected gap stayed between 42 seconds and four and a half
+  minutes, and the real gap was 3 min 19 s.
 - **Recorded tracks, not invented ones:** replay files keep every fix as recorded (rounded to 4
   decimal places, about 11 m). Between fixes the page only interpolates where the plane icon sits.
 - **Replay timing:** the hours of solo cruise before both planes are up go by in a few seconds, and
   most of the playback is the converging finish.
 - **Landing:** ADS-B often never reports "on ground" for a landing, so a fix below 150 ft within
-  4 nm of the destination also counts as touchdown.
+  4 nm of the destination also counts as touchdown. When a recorded track has the transponder's
+  own ground report, the replay uses that instead: on a high-pressure day uncorrected altitude
+  reads a few hundred feet low, and the fallback fires half a minute early.
 - Python standard library only. Run the tests with `python3 -m unittest`.
 
 To re-render the GIF, MP4 and stills in `docs/img/` (needs `ffmpeg` and `uv`):
@@ -185,9 +186,9 @@ uv run --no-project --with playwright python scripts/render_demo.py
 - Live positions: [adsb.lol](https://adsb.lol), a free, community-fed ADS-B network. Its data is
   under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
   The bundled sample race (`skyrace/static/replays/sample-race.json`) is built only from adsb.lol
-  positions that we logged live from its API during the final ~20 minutes of the race, and is
-  shared under the same licence. The full flights will come from adsb.lol's daily
-  [globe_history archive](https://github.com/adsblol/globe_history_2026) once that day is out.
+  data: both whole flights from its daily
+  [globe_history archive](https://github.com/adsblol/globe_history_2026), plus a few positions we
+  logged live from its API, and is shared under the same licence.
 - Fallback live positions and `find`: [The OpenSky Network](https://opensky-network.org), whose
   API is for research and non-commercial use. As OpenSky asks, we cite their paper: Matthias
   Schäfer, Martin Strohmeier, Vincent Lenders, Ivan Martinovic and Matthias Wilhelm. "Bringing Up
